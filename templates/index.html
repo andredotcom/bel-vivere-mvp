@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grupo de Canto Bel Vivere — MVP</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; line-height: 1.5; max-width: 720px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin-top: 4px; font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 16px; min-height: 44px; cursor: pointer; }
+    :focus { outline: 3px solid #000; outline-offset: 2px; }
+    .alerta-ok { padding: 12px; border: 2px solid #1b5e20; background: #e8f5e9; margin: 16px 0; }
+    .alerta-erro { padding: 12px; border: 2px solid #8e0000; background: #ffebee; margin: 16px 0; }
+    .item { border: 1px solid #444; padding: 12px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Grupo de Canto Bel Vivere</h1>
+    <p>Agenda, avisos e comunicacao do coral.</p>
+  </header>
+
+  {% if alerta %}
+    <div role="alert" class="{{ 'alerta-ok' if tipo_alerta == 'sucesso' else 'alerta-erro' }}">
+      {{ alerta }}
+    </div>
+  {% endif %}
+
+  <section aria-labelledby="form-titulo">
+    <h2 id="form-titulo">Novo registro</h2>
+    <form method="post">
+      <label for="titulo">Titulo *</label>
+      <input id="titulo" name="titulo" type="text" required>
+
+      <label for="tipo">Tipo de registro *</label>
+      <select id="tipo" name="tipo" required>
+        <option value="ensaio">ensaio</option>
+        <option value="apresentacao">apresentacao</option>
+        <option value="aviso">aviso</option>
+      </select>
+
+      <label for="data_hora">Data e hora do evento</label>
+      <input id="data_hora" name="data_hora" type="text" placeholder="Ex.: 09/12/2026 19:30">
+
+      <label for="local">Local do encontro</label>
+      <input id="local" name="local" type="text" placeholder="Ex.: Salao Comunitario">
+
+      <label for="mensagem">Mensagem *</label>
+      <textarea id="mensagem" name="mensagem" rows="3" required></textarea>
+
+      <button type="submit">Salvar registro</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="lista-titulo">
+    <h2 id="lista-titulo">Agenda e avisos cadastrados</h2>
+    {% for item in registros %}
+      <article class="item">
+        <strong>[{{ item.tipo }}] {{ item.titulo }}</strong>
+        {% if item.data_hora %}<p>Data/Hora: {{ item.data_hora }}</p>{% endif %}
+        {% if item.local %}<p>Local: {{ item.local }}</p>{% endif %}
+        <p>{{ item.mensagem }}</p>
+      </article>
+    {% else %}
+      <p>Nenhum registro cadastrado ate o momento.</p>
+    {% endfor %}
+  </section>
+</body>
+</html>
