@@ -10,3 +10,4 @@ Aplicação web em desenvolvimento para apoiar a rotina do **Grupo de Canto Bel 
 
 ## Status do projeto
 MVP em fase inicial de implementação e controle de versão.
+Proximos passos: organizar repertorio, presencas e validacao com o grupo.
